@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ESP32 DHT11 Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #f2f2f2; padding: 50px; }
+    h1 { color: #333; }
+    .card {
+      display: inline-block;
+      margin: 20px;
+      padding: 30px;
+      border-radius: 10px;
+      background: white;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+      font-size: 22px;
+    }
+    .temp { color: #e74c3c; }
+    .hum { color: #3498db; }
+  </style>
+</head>
+<body>
+  <h1>🌡 ESP32 Temperature & Humidity Dashboard</h1>
+  <div class="card">
+    <p class="temp">Temperature: <span id="temp">--</span> °C</p>
+    <p class="hum">Humidity: <span id="hum">--</span> %</p>
+  </div>
+
+  <script>
+    const ESP_IP = "http://192.168.1.50"; // change to your ESP32 IP
+
+    async function fetchData() {
+      try {
+        let res = await fetch(`${ESP_IP}/data`);
+        let data = await res.json();
+        document.getElementById("temp").innerText = data.temperature;
+        document.getElementById("hum").innerText = data.humidity;
+      } catch (e) {
+        console.log("Error fetching data", e);
+      }
+    }
+
+    setInterval(fetchData, 2000); // update every 2 sec
+    fetchData();
+  </script>
+</body>
+</html>
